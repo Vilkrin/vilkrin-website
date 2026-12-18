@@ -33,15 +33,15 @@
   <div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] flex h-[68px] items-center justify-between gap-6 min-[851px]:h-[82px]">
     <a href="{{ route('home') }}" aria-label="Vilkrin home"><span class="inline-flex items-center gap-[9px] font-extrabold leading-none text-2xl min-[561px]:text-[27px]"><img src="{{ asset('assets/images/vilkrin-logo.webp') }}" alt="" width="34" height="34" class="size-7 min-[561px]:size-[34px] shrink-0 object-contain"><span>VILKRIN<span class="text-accent-content">.</span></span></span></a>
     <nav class="hidden items-center gap-[17px] text-xs text-slate-500 min-[851px]:flex min-[1151px]:gap-[25px] dark:text-slate-400" aria-label="Main navigation">
-      {{-- <a href="{{ route('home') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 text-accent-content after:absolute after:bottom-[18px] after:left-0 after:right-0 after:h-0.5 after:bg-accent" aria-current="page">Home</a>
+      <a href="{{ route('home') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 text-accent-content after:absolute after:bottom-[18px] after:left-0 after:right-0 after:h-0.5 after:bg-accent" aria-current="page">Home</a>
       <a href="{{ route('about') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">About</a>
       <a href="{{ route('blog') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Blog</a>
-      <a href="{{ route('gallery') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Gallery</a> --}}
+      <a href="{{ route('gallery') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Gallery</a>
       {{-- <a href="{{ route('games') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Games I Play</a>
       <a href="{{ route('schedule') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Schedule</a> --}}
       
       
-      {{-- <div class="relative" data-dropdown>
+      <div class="relative" data-dropdown>
         <button type="button" data-dropdown-toggle class="inline-flex items-center gap-1 px-0 text-xs " aria-expanded="false" aria-haspopup="true">Explore <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
   <path d="m6 9 6 6 6-6" />
 </svg></button>
@@ -177,7 +177,7 @@
 </svg></button></div></div>
   </nav>
 </header>
-<div data-menu-dismiss class="fixed inset-x-0 top-[82px] bottom-0 z-30 hidden"></div> --}}
+<div data-menu-dismiss class="fixed inset-x-0 top-[82px] bottom-0 z-30 hidden"></div>
 
 <main id="main">
 
