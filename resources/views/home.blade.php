@@ -1,231 +1,165 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<x-layouts::main :title="__('Home')">
 
-    <title>Vilkrin — Gamer & Streamer</title>
+  <section class="relative min-h-[564px] overflow-hidden bg-slate-950 text-slate-50 min-[561px]:min-h-[583px] min-[851px]:min-h-[630px] min-[1500px]:min-h-[648px]">
+      <img src="{{ asset('assets/images/home-hero.jpg') }}" alt="Temporary fantasy gaming landscape placeholder with misty ruins and amber sunset" width="1920" height="1024" class="absolute inset-0 size-full object-cover object-[65%_center] min-[561px]:object-[60%_center] min-[851px]:object-center">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-slate-950 via-slate-950/80 to-slate-950/10"></div>
+      <div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] relative z-[1] pt-[90px] pb-[70px] min-[851px]:pt-[102px] min-[851px]:pb-[90px] min-[1500px]:pt-[120px]">
+        <div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+</svg> VARIETY GAMER · TWITCH STREAMER</div>
+        <h1 class="font-[DM_Sans,sans-serif] text-[64px] leading-[1.05] font-extrabold text-slate-50 min-[561px]:text-[78px] min-[851px]:text-[96px]">VILKRIN<span class="text-accent-content">.</span></h1>
+        <p class="mt-3 max-w-[300px] font-['Barlow_Condensed',sans-serif] text-[30px] leading-[1.08] text-slate-50 min-[561px]:text-[32px] min-[851px]:max-w-none min-[851px]:text-[37px]">Different worlds.<br>Same <span class="text-accent">good company.</span></p>
+        <p class="mt-[21px] max-w-[300px] text-sm text-slate-300 min-[851px]:max-w-[410px]">New adventures, unexpected moments, and a place to hang out. Welcome to my corner of the gaming world.</p>
+        <div class="mt-7 flex flex-wrap gap-2.5 min-[561px]:gap-3">
+          <a href="https://www.twitch.tv/vilkrin">
+          <button type="button" data-social="Twitch" class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-accent-foreground shadow hover:bg-amber-300" aria-label="">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+            <path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7" />
+            </svg>Watch on Twitch<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+            </svg>
+           </button>
+          </a>
 
-    <meta name="description" content="Vilkrin — Gamer & Streamer. A new website is coming soon.">
-    <meta name="robots" content="noindex, nofollow">
+<a href="{{ route('games') }}" class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-slate-50 text-slate-900 shadow-sm hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800 border-slate-400 bg-slate-950 text-xs text-slate-50 hover:bg-slate-900 min-[561px]:text-sm">Explore the games<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></a>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+        </div>
+      </div>
+      <span class="absolute right-[18px] bottom-[22px] z-[1] text-[8px] tracking-[2px] text-slate-300 min-[561px]:right-12 min-[561px]:text-[9px]">EXPLORE. PLAY. CONNECT.</span>
+    </section>
+    {{-- <div class="border-b border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"><div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] flex flex-wrap items-center gap-[17px] py-5 min-[851px]:gap-[34px]">
+      <div class="w-full min-w-[155px] min-[851px]:w-auto"><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content mb-1 text-[9px]"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+          <path d="M8 2v4" />
+          <path d="M16 2v4" />
+          <rect width="18" height="18" x="3" y="4" rx="2" />
+          <path d="M3 10h18" />
+          <path d="M8 14h.01" />
+          <path d="M12 14h.01" />
+          <path d="M16 14h.01" />
+          <path d="M8 18h.01" />
+          <path d="M12 18h.01" />
+          <path d="M16 18h.01" />
+      </svg> THE WEEK AHEAD</div><h2 class="font-[DM_Sans,sans-serif] text-[15px] font-semibold">Let’s make time to play.</h2></div>
+            <div class="flex min-w-[135px] flex-1 items-center gap-3.5 "><div class="flex h-[42px] w-11 items-center justify-center border border-slate-300 bg-slate-100 text-[10px] font-bold text-accent-content dark:border-slate-600 dark:bg-slate-800">TUE</div><div><strong class="text-xs font-medium">Variety adventures</strong><p class="text-[10px] text-slate-500 dark:text-slate-400">19:00 – 22:00 · Sample</p></div></div><div class="flex min-w-[135px] flex-1 items-center gap-3.5 "><div class="flex h-[42px] w-11 items-center justify-center border border-slate-300 bg-slate-100 text-[10px] font-bold text-accent-content dark:border-slate-600 dark:bg-slate-800">THU</div><div><strong class="text-xs font-medium">Something new</strong><p class="text-[10px] text-slate-500 dark:text-slate-400">19:00 – 22:00 · Sample</p></div></div><div class="flex min-w-[135px] flex-1 items-center gap-3.5 max-[560px]:hidden"><div class="flex h-[42px] w-11 items-center justify-center border border-slate-300 bg-slate-100 text-[10px] font-bold text-accent-content dark:border-slate-600 dark:bg-slate-800">SAT</div><div><strong class="text-xs font-medium">Weekend gaming</strong><p class="text-[10px] text-slate-500 dark:text-slate-400">19:00 – 22:00 · Sample</p></div></div>
+            <a href="schedule.html" class="inline-flex items-center gap-[9px] text-xs font-medium text-accent-content w-full min-[561px]:w-auto">Full schedule<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+        <path d="M7 7h10v10" />
+        <path d="M7 17 17 7" />
+      </svg></a>
+    </div>
+  </div> --}}
 
-    <style>
-        html,
-        body {
-            min-height: 100%;
-        }
-
-        body {
-            background: #050507;
-        }
-
-        .grid-background {
-            background-image:
-                linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: linear-gradient(to bottom, black 0%, transparent 90%);
-            -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 90%);
-        }
-
-        .glow {
-            animation: pulse-glow 5s ease-in-out infinite;
-        }
-
-        .orb {
-            animation: float 8s ease-in-out infinite;
-        }
-
-        .orb-delay {
-            animation-delay: -3s;
-        }
-
-        .scanline {
-            animation: scan 8s linear infinite;
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% {
-                opacity: .35;
-                transform: scale(1);
-            }
-
-            50% {
-                opacity: .6;
-                transform: scale(1.08);
-            }
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translate3d(0, 0, 0);
-            }
-
-            50% {
-                transform: translate3d(0, -20px, 0);
-            }
-        }
-
-        @keyframes scan {
-            0% {
-                transform: translateY(-100%);
-            }
-
-            100% {
-                transform: translateY(100vh);
-            }
-        }
-
-        .noise {
-            opacity: .035;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.8'/%3E%3C/svg%3E");
-        }
-    </style>
-</head>
-
-<body class="relative min-h-screen overflow-hidden bg-[#050507] text-white antialiased">
-
-    {{-- Background --}}
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-
-        {{-- Ambient glows --}}
-        <div class="glow absolute -left-40 -top-40 h-128 w-lg rounded-full bg-violet-600/20 blur-[140px]"></div>
-
-        <div class="glow absolute -bottom-48 -right-40 h-144 w-xl rounded-full bg-fuchsia-600/10 blur-[160px]"
-             style="animation-delay: -2s;"></div>
-
-        <div class="orb absolute left-[15%] top-[20%] h-2 w-2 rounded-full bg-violet-400/70 shadow-[0_0_20px_5px_rgba(167,139,250,.25)]"></div>
-
-        <div class="orb orb-delay absolute right-[20%] top-[30%] h-1.5 w-1.5 rounded-full bg-fuchsia-400/70 shadow-[0_0_20px_5px_rgba(232,121,249,.2)]"></div>
-
-        <div class="orb absolute bottom-[25%] left-[25%] h-1 w-1 rounded-full bg-white/50"></div>
-
-        {{-- Grid --}}
-        <div class="grid-background absolute inset-0"></div>
-
-        {{-- Subtle scanline --}}
-        <div class="scanline absolute left-0 right-0 h-px bg-linear-to-r from-transparent via-violet-400/20 to-transparent"></div>
-
-        {{-- Noise --}}
-        <div class="noise absolute inset-0"></div>
-
-        {{-- Vignette --}}
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(5,5,7,.45)_65%,rgba(5,5,7,.95)_100%)]"></div>
+    <section class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] py-11 min-[561px]:py-16">
+      <div class="mb-[27px] flex items-end justify-between gap-5">
+      <div>
+        <div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content text-[9px]">SITE UNDER DEVELOPMENT</div>
+      <h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[561px]:text-[38px] text-[30px] min-[561px]:text-4xl">The Website is currently under development, follow on twitter and bluesky for updates.</h2>
+         </div>
     </div>
 
+    </section>
+    {{-- <section class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] py-11 min-[561px]:py-16"><div class="mb-[27px] flex items-end justify-between gap-5"><div><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content text-[9px]">NOT JUST ONE GAME</div><h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[561px]:text-[38px] text-[30px] min-[561px]:text-4xl">A little bit of everything.</h2></div><a href="games.html" class="inline-flex items-center gap-[9px] text-xs font-medium text-accent-content text-[10px] whitespace-nowrap min-[561px]:text-xs">All games<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a></div>
+      <div class="grid grid-cols-2 gap-3 min-[851px]:grid-cols-4 min-[851px]:gap-5"><a href="games.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/guildwars.jpg" alt="Guild Wars 2 sample game artwork" width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">MMORPG</span></div><div class="p-4"><h3 class="text-sm font-semibold min-[561px]:text-base">Guild Wars 2</h3><p class="mt-1 text-[11px] text-slate-500 min-[561px]:text-xs dark:text-slate-400">A world of exploration, dynamic events and adventures together.</p></div></a><a href="games.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/ffxiv-card.webp" alt="Final Fantasy XIV sample game artwork" width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">MMORPG</span></div><div class="p-4"><h3 class="text-sm font-semibold min-[561px]:text-base">Final Fantasy XIV</h3><p class="mt-1 text-[11px] text-slate-500 min-[561px]:text-xs dark:text-slate-400">A living world, unforgettable stories and a community that keeps coming back.</p></div></a><a href="games.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/minecraft.jpg" alt="Minecraft sample game artwork" width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">Sandbox</span></div><div class="p-4"><h3 class="text-sm font-semibold min-[561px]:text-base">Minecraft</h3><p class="mt-1 text-[11px] text-slate-500 min-[561px]:text-xs dark:text-slate-400">Builds, resource runs and a world that never quite goes to plan.</p></div></a><a href="games.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/starcitizen.webp" alt="Star Citizen sample game artwork" width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">Space sim</span></div><div class="p-4"><h3 class="text-sm font-semibold min-[561px]:text-base">Star Citizen</h3><p class="mt-1 text-[11px] text-slate-500 min-[561px]:text-xs dark:text-slate-400">Trading, exploration and life between the stars, one session at a time.</p></div></a></div>
+      <p class="mt-4 flex items-start gap-[7px] text-[11px] text-slate-500 dark:text-slate-400"><span class="mt-[7px] size-1 shrink-0 rounded-full bg-accent"></span><span>Cards marked “Supplied artwork” use images from Vilkrin · the rest is placeholder art while screenshots and the streaming rotation are still to come.</span></p>
+    </section>
+    <section class="border-y border-slate-200 bg-white py-11 min-[561px]:py-16 dark:border-slate-700 dark:bg-slate-900"><div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))]"><div class="mb-[27px] flex items-end justify-between gap-5"><div><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content text-[9px]">FROM THE BLOG</div><h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[561px]:text-[38px] text-[30px] min-[561px]:text-4xl">Beyond the stream.</h2></div><a href="blog.html" class="inline-flex items-center gap-[9px] text-xs font-medium text-accent-content">All articles<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a></div><div class="grid grid-cols-1 gap-[23px] min-[561px]:grid-cols-2 min-[851px]:grid-cols-3"><a href="blog-next-chapter.html" data-category="Updates" data-tags="streaming community" data-search="A new chapter. Same love for gaming. A space for stream updates, new ideas and what comes next. Updates Vilkrin streaming community" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block">
+    <div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/fantasy.jpg" alt="A new chapter. Same love for gaming." width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">Updates</span></div>
+    <div class="flex flex-col gap-[9px] p-5">
+      <span class="text-[10px] text-slate-500 dark:text-slate-400 inline-flex flex-wrap items-center gap-x-1.5">Vilkrin · 24 October 2026 · <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12 6v6l4 2" />
+  <circle cx="12" cy="12" r="10" />
+</svg> 5 min read</span>
+      <h3 class="text-base font-semibold">A new chapter. Same love for gaming.</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400">A space for stream updates, new ideas and what comes next.</p>
+      <span class="flex flex-wrap gap-1.5"><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>streaming</span><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>community</span></span>
+    </div>
+  </a><a href="blog-the-right-setup.html" data-category="Tech" data-tags="hardware setup audio" data-search="Finding the right setup for the way you play Comfort, sound and the little details that make a gaming space feel right. Tech Vilkrin hardware setup audio" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block">
+    <div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/setup.jpg" alt="Finding the right setup for the way you play" width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">Tech</span></div>
+    <div class="flex flex-col gap-[9px] p-5">
+      <span class="text-[10px] text-slate-500 dark:text-slate-400 inline-flex flex-wrap items-center gap-x-1.5">Vilkrin · 18 October 2026 · <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12 6v6l4 2" />
+  <circle cx="12" cy="12" r="10" />
+</svg> 7 min read</span>
+      <h3 class="text-base font-semibold">Finding the right setup for the way you play</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Comfort, sound and the little details that make a gaming space feel right.</p>
+      <span class="flex flex-wrap gap-1.5"><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>hardware</span><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>setup</span><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>audio</span></span>
+    </div>
+  </a><a href="blog-worlds-worth-exploring.html" data-category="Opinions" data-tags="exploration rpgs" data-search="Some worlds are worth getting lost in A sample reflection on discovery and the joy of taking the scenic route. Opinions Vilkrin exploration rpgs" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block">
+    <div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/nomanssky.jpg" alt="Some worlds are worth getting lost in" width="1536" height="1024" loading="lazy" class="size-full object-cover transition duration-500 group-hover:scale-[1.03] "><span class="absolute bottom-3 left-3 rounded-[3px] bg-slate-950 px-[9px] py-[3px] text-[9px] text-slate-50">Opinions</span></div>
+    <div class="flex flex-col gap-[9px] p-5">
+      <span class="text-[10px] text-slate-500 dark:text-slate-400 inline-flex flex-wrap items-center gap-x-1.5">Vilkrin · 11 October 2026 · <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12 6v6l4 2" />
+  <circle cx="12" cy="12" r="10" />
+</svg> 6 min read</span>
+      <h3 class="text-base font-semibold">Some worlds are worth getting lost in</h3>
+      <p class="text-xs text-slate-500 dark:text-slate-400">A sample reflection on discovery and the joy of taking the scenic route.</p>
+      <span class="flex flex-wrap gap-1.5"><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>exploration</span><span class="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-[11px] py-1 text-[10px] text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg>rpgs</span></span>
+    </div>
+  </a></div></div></section>
+    <section class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] py-11 min-[561px]:py-16"><div class="mb-[27px] flex items-end justify-between gap-5"><div><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content text-[9px]">WORLDS THROUGH MY LENS</div><h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[561px]:text-[38px] text-[30px] min-[561px]:text-4xl">A different perspective.</h2></div><a href="gallery.html" class="inline-flex items-center gap-[9px] text-xs font-medium text-accent-content">Visit the gallery<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a></div>
+      <div class="grid grid-cols-2 gap-[17px] min-[561px]:grid-cols-[1.6fr_1fr_1fr]"><a href="gallery.html" class="col-span-2 min-[561px]:col-span-1"><img src="assets/images/fantasy.jpg" alt="Demonstration fantasy landscape" class="h-[220px] w-full rounded object-cover min-[561px]:h-[175px] min-[851px]:h-[215px]" loading="lazy"></a><a href="gallery.html"><img src="assets/images/landscape.jpg" alt="Demonstration mountain photography" class="h-40 w-full rounded object-cover min-[561px]:h-[175px] min-[851px]:h-[215px]" loading="lazy"></a><a href="gallery.html"><img src="assets/images/minecraft.jpg" alt="Sample exploration game artwork" class="h-40 w-full rounded object-cover min-[561px]:h-[175px] min-[851px]:h-[215px]" loading="lazy"></a></div>
+      <p class="mt-4 flex items-start gap-[7px] text-[11px] text-slate-500 dark:text-slate-400"><span class="mt-[7px] size-1 shrink-0 rounded-full bg-accent"></span><span>Replaceable demonstration images, not personal screenshots or photography.</span></p>
+    </section>
+    <section class="border-y border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800"><div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] flex flex-wrap items-center gap-5 py-[43px]"><div class="hidden text-accent-content min-[851px]:block"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg></div><div><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content">BETTER TOGETHER</div><h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[851px]:text-[32px]">Good games. Great company.</h2><p class="mt-2 text-xs text-slate-500 dark:text-slate-400">There’s always room for another player. Find your place in the community.</p></div><a href="community.html" class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 bg-accent text-accent-foreground shadow hover:bg-amber-300 max-[850px]:px-3.5 min-[851px]:ml-auto">Meet the community<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg></a></div></section>
+    <section class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] py-11 min-[561px]:py-16"><div class="mb-[27px] flex items-end justify-between gap-5"><div><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content text-[9px]">THE MOMENTS IN BETWEEN</div><h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[561px]:text-[38px] text-[30px] min-[561px]:text-4xl">Worth a replay.</h2></div><a href="clips.html" class="inline-flex items-center gap-[9px] text-xs font-medium text-accent-content">All highlights<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a></div><div class="grid grid-cols-1 gap-[23px] min-[561px]:grid-cols-2 min-[851px]:grid-cols-3"><a href="clips.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/fantasy.jpg" alt="An adventure worth remembering" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy"><span class="absolute inset-0 flex items-center justify-center text-slate-50"><span class="flex size-11 items-center justify-center rounded-full border border-slate-300 bg-slate-950/90"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg></span></span><span class="absolute right-2.5 bottom-2.5 bg-slate-950/90 px-[7px] py-0.5 text-[10px] text-slate-50">0:42</span></div><div class="p-5"><span class="text-[10px] text-slate-500 dark:text-slate-400">Twitch · Sample highlight</span><h3 class="my-1 text-base font-semibold">An adventure worth remembering</h3><p class="text-xs text-slate-500 dark:text-slate-400">Guild Wars 2</p></div></a><a href="clips.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/eldenring.jpg" alt="One more try" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy"><span class="absolute inset-0 flex items-center justify-center text-slate-50"><span class="flex size-11 items-center justify-center rounded-full border border-slate-300 bg-slate-950/90"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg></span></span><span class="absolute right-2.5 bottom-2.5 bg-slate-950/90 px-[7px] py-0.5 text-[10px] text-slate-50">0:58</span></div><div class="p-5"><span class="text-[10px] text-slate-500 dark:text-slate-400">Twitch · Sample highlight</span><h3 class="my-1 text-base font-semibold">One more try</h3><p class="text-xs text-slate-500 dark:text-slate-400">Elden Ring</p></div></a><a href="clips.html" class="block overflow-hidden rounded-[5px] border border-slate-200 bg-white transition duration-200 hover:-translate-y-[3px] hover:border-accent dark:border-slate-700 dark:bg-slate-900 group block"><div class="relative aspect-[1.85] overflow-hidden"><img src="assets/images/nomanssky.jpg" alt="A little further into the unknown" class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy"><span class="absolute inset-0 flex items-center justify-center text-slate-50"><span class="flex size-11 items-center justify-center rounded-full border border-slate-300 bg-slate-950/90"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg></span></span><span class="absolute right-2.5 bottom-2.5 bg-slate-950/90 px-[7px] py-0.5 text-[10px] text-slate-50">8:24</span></div><div class="p-5"><span class="text-[10px] text-slate-500 dark:text-slate-400">YouTube · Sample highlight</span><h3 class="my-1 text-base font-semibold">A little further into the unknown</h3><p class="text-xs text-slate-500 dark:text-slate-400">No Man’s Sky</p></div></a></div></section>
+    <section class="border-y border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"><div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] flex flex-wrap items-center gap-5 py-11 min-[561px]:py-16"><div class="hidden text-accent-content min-[851px]:block"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <circle cx="12" cy="16" r="1" />
+  <rect x="3" y="10" width="18" height="12" rx="2" />
+  <path d="M7 10V7a5 5 0 0 1 10 0v3" />
+</svg></div><div><div class="mb-3 flex items-center gap-[9px] text-[10px] font-bold tracking-[2px] text-accent-content">FOR THE SUBSCRIBERS</div><h2 class="font-['Barlow_Condensed',sans-serif] font-semibold leading-[1.08] tracking-normal text-slate-900 dark:text-slate-100 text-[30px] min-[851px]:text-[32px]">A little extra, just for you.</h2><p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Explore the exclusive download library for eligible Twitch subscribers.</p></div><a href="subscribers.html" class="inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded px-4 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 border border-slate-300 bg-slate-50 text-slate-900 shadow-sm hover:bg-slate-100 dark:border-slate-600 dark:bg-slate-950 dark:text-slate-100 dark:hover:bg-slate-800 min-[851px]:ml-auto">Explore subscriber area<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
+  <path d="M7 7h10v10" />
+  <path d="M7 17 17 7" />
+</svg></a></div></section>      --}}
 
-    {{-- Main content --}}
-    <main class="relative z-10 flex min-h-screen flex-col">
-
-        {{-- Header --}}
-        <header class="flex items-center justify-between px-6 py-6 sm:px-10 lg:px-16">
-
-            <div class="flex items-center gap-3">
-                <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/4">
-                    <span class="text-sm font-black tracking-tight text-violet-300">
-                        V
-                    </span>
-                </div>
-
-                <span class="text-sm font-semibold tracking-[0.25em] text-white/80 uppercase">
-                    Vilkrin
-                </span>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <span class="h-2 w-2 animate-pulse rounded-full bg-violet-400"></span>
-                <span class="text-xs font-medium tracking-widest text-white/40 uppercase">
-                    Coming Soon
-                </span>
-            </div>
-
-        </header>
-
-
-        {{-- Hero --}}
-        <section class="flex flex-1 items-center justify-center px-6 py-16 sm:px-10">
-
-            <div class="w-full max-w-4xl text-center">
-
-                {{-- Eyebrow --}}
-                <div class="mb-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/3 px-4 py-2 backdrop-blur-sm">
-                    <span class="relative flex h-2 w-2">
-                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-400 opacity-60"></span>
-                        <span class="relative inline-flex h-2 w-2 rounded-full bg-violet-400"></span>
-                    </span>
-
-                    <span class="text-xs font-medium tracking-[0.2em] text-white/50 uppercase">
-                        Website launching soon
-                    </span>
-                </div>
-
-
-                {{-- Brand --}}
-                <h1 class="text-6xl font-black tracking-[-0.06em] text-white sm:text-7xl md:text-8xl lg:text-9xl">
-                    Vilkrin
-                </h1>
-
-
-                {{-- Accent line --}}
-                <div class="mx-auto mt-6 h-px w-24 bg-linear-to-r from-transparent via-violet-400 to-transparent"></div>
-
-
-                {{-- Descriptor --}}
-                <h2 class="mt-6 text-xl font-medium tracking-[0.3em] text-violet-200/80 uppercase sm:text-2xl">
-                    Gamer &amp; Streamer
-                </h2>
-
-
-                {{-- Description --}}
-                <p class="mx-auto mt-8 max-w-xl text-sm leading-7 text-white/45 sm:text-base">
-                    The new Vilkrin website is currently being built.
-                    Gaming, streaming, content and more — all in one place.
-                </p>
-
-
-                {{-- Status --}}
-                <div class="mx-auto mt-12 flex max-w-sm items-center justify-center gap-4">
-
-                    <div class="h-px flex-1 bg-linear-to-r from-transparent to-white/10"></div>
-
-                    <span class="text-[10px] font-semibold tracking-[0.3em] text-white/25 uppercase">
-                        Stay tuned
-                    </span>
-
-                    <div class="h-px flex-1 bg-linear-to-l from-transparent to-white/10"></div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        {{-- Footer --}}
-        <footer class="px-6 py-6 sm:px-10 lg:px-16">
-
-            <div class="flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-white/25 sm:flex-row">
-
-                <p>
-                    &copy; <span id="current-year"></span> Vilkrin. All rights reserved.
-                </p>
-
-                <p class="tracking-wider">
-                    GAMER <span class="mx-2 text-violet-400/40">•</span> STREAMER
-                </p>
-
-            </div>
-
-        </footer>
-
-    </main>
-
-
-    <script>
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-    </script>
-
-</body>
-</html>
+</x-layouts::main>
