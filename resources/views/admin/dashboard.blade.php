@@ -1,6 +1,8 @@
 <x-layouts::admin :title="__('Dashboard')">
+        <x-slot:title>Games</x-slot:title>
+        <x-slot:description>Manage your gaming content</x-slot:description>
 
-                <!-- Main Content -->
+            <!-- Main Content -->
             <main class="flex-1 p-6 overflow-auto relative z-0">
                 <div class="space-y-8">
                     <!-- Analytics & Stats Grid -->

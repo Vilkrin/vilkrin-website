@@ -28,19 +28,23 @@
 
 </head>
 <body class="bg-slate-50 font-[DM_Sans,sans-serif] text-sm leading-[1.65] text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-<a href="#main" class="fixed -top-24 left-5 z-[100] bg-accent px-2.5 py-2.5 text-accent-foreground focus:top-2.5">Skip to content</a>
+<!-- Navigation -->
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+
   <div class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] flex h-[68px] items-center justify-between gap-6 min-[851px]:h-[82px]">
+    <!-- Logo -->
     <a href="{{ route('home') }}" aria-label="Vilkrin home"><span class="inline-flex items-center gap-[9px] font-extrabold leading-none text-2xl min-[561px]:text-[27px]"><img src="{{ asset('assets/images/vilkrin-logo.webp') }}" alt="" width="34" height="34" class="size-7 min-[561px]:size-[34px] shrink-0 object-contain"><span>VILKRIN<span class="text-accent-content">.</span></span></span></a>
+    <!-- Desktop Navigation -->
     <nav class="hidden items-center gap-[17px] text-xs text-slate-500 min-[851px]:flex min-[1151px]:gap-[25px] dark:text-slate-400" aria-label="Main navigation">
-      <a href="{{ route('home') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 text-accent-content after:absolute after:bottom-[18px] after:left-0 after:right-0 after:h-0.5 after:bg-accent" aria-current="page">Home</a>
-      <a href="{{ route('about') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">About</a>
-      <a href="{{ route('blog') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Blog</a>
-      <a href="{{ route('gallery') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Gallery</a>
+      <a href="{{ route('home') }}" class="relative py-[30px] {{ request()->routeIs('home') ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400' }}">Home</a>
+      <a href="{{ route('about') }}" class="relative py-[30px] {{ request()->routeIs('about') ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400' }}">About</a>
+      <a href="{{ route('blog') }}" class="relative py-[30px] {{ request()->routeIs('blog') ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400' }}">Blog</a>
+      <a href="{{ route('gallery') }}" class="relative py-[30px] {{ request()->routeIs('gallery') ? 'text-amber-400' : 'text-slate-300 hover:text-amber-400' }}">Gallery</a>
       {{-- <a href="{{ route('games') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Games I Play</a>
       <a href="{{ route('schedule') }}" class="relative py-[30px] hover:text-slate-900 dark:hover:text-slate-100 ">Schedule</a> --}}
       
-      
+      <!-- Menu Dropdown -->
+
       <div class="relative" data-dropdown>
         <button type="button" data-dropdown-toggle class="inline-flex items-center gap-1 px-0 text-xs " aria-expanded="false" aria-haspopup="true">Explore <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
   <path d="m6 9 6 6 6-6" />
@@ -63,118 +67,151 @@
 </svg></a></div>
       </div>
     </nav>
-    <div class="flex items-center gap-2.5">
-      <button type="button" data-theme-toggle class="inline-flex h-9 w-9 items-center justify-center rounded text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800" aria-label="Switch to light theme" title="Light theme"><span data-theme-icon="sun"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <circle cx="12" cy="12" r="4" />
-  <path d="M12 2v2" />
-  <path d="M12 20v2" />
-  <path d="m4.93 4.93 1.41 1.41" />
-  <path d="m17.66 17.66 1.41 1.41" />
-  <path d="M2 12h2" />
-  <path d="M20 12h2" />
-  <path d="m6.34 17.66-1.41 1.41" />
-  <path d="m19.07 4.93-1.41 1.41" />
-</svg></span><span data-theme-icon="moon" class="hidden"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
-</svg></span></button>
-      <div class="relative" data-dropdown>
-        <button type="button" data-account-trigger data-dropdown-toggle class="inline-flex items-center gap-[7px] rounded-[20px] border border-slate-300 bg-slate-100 py-[5px] pr-[11px] pl-1.5 text-slate-900 hover:border-accent dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">
-          <span data-signed-out class="text-slate-500 dark:text-slate-400"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-  <circle cx="12" cy="7" r="4" />
-</svg></span>
-          <span data-signed-in class="hidden"><span data-avatar class="inline-flex size-[30px] items-center justify-center rounded-full text-[11px] font-extrabold text-accent-foreground"></span></span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-slate-500 dark:text-slate-400" aria-hidden="true">
-  <path d="m6 9 6 6 6-6" />
-</svg>
-        </button>
-        <div data-dropdown-panel class="absolute right-0 top-[45px] z-20 hidden w-60 border border-slate-200 bg-white p-3 shadow-[0_10px_35px] shadow-slate-950/20 dark:border-slate-700 dark:bg-slate-900" role="menu">
-          <div data-signed-out>
-            <a href="login.html" role="menuitem" class="flex justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">Sign In</a>
-            <a href="register.html" role="menuitem" class="flex justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">Create Account</a>
-            <span class="block px-2.5 pt-2 text-[10px] text-slate-500 dark:text-slate-400">Prototype menu — no real sign-in.</span>
-          </div>
-          <div data-signed-in class="hidden">
-            <div class="mb-1.5 flex items-center gap-2.5 border-b border-slate-200 p-2.5 dark:border-slate-700">
-              <span data-avatar class="inline-flex size-[30px] items-center justify-center rounded-full text-[11px] font-extrabold text-accent-foreground"></span>
-              <span><strong class="block text-[13px]" data-user-name>Demo Player</strong><small class="block text-[10px] text-slate-500 dark:text-slate-400"><span data-user-handle>@demoplayer</span> · demo account</small></span>
+            <!-- Auth Buttons -->
+            @if (Route::has('login'))
+              @auth
+            <div class="hidden md:flex"> 
+                    <flux:dropdown align="end">
+                        <flux:profile class="cursor-pointer"
+                            :avatar="auth()->user()->getFirstMediaUrl('avatars') ?: null"
+                            name="{{ auth()->user()->name }}"
+                        >
+                            @if (!auth()->user()->getFirstMediaUrl('avatars'))
+                                <x-slot:avatar>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    </svg>
+                                </x-slot:avatar>
+                            @endif
+                        </flux:profile>
+
+                        <flux:navmenu class="max-w-[12rem]">
+                            <div class="px-2 py-1.5">
+                                <flux:text size="sm">Signed in as</flux:text>
+                                <flux:heading class="mt-1! truncate">{{ auth()->user()->name }}</flux:heading>
+                                <flux:heading class="mt-1! truncate">{{ auth()->user()->email }}</flux:heading>
+                            </div>
+
+                            <flux:navmenu.separator />
+                        
+                            <flux:navmenu.item href="{{ route('profile.index') }}" icon="user" class="text-zinc-800 dark:text-white cursor-pointer">Account</flux:navmenu.item>
+
+                            @can('view.member.dashboard')
+                            <flux:navmenu.item href="{{ route('members.dashboard') }}" icon="user" class="text-zinc-800 dark:text-white cursor-pointer">Members Area</flux:navmenu.item>
+                            @endcan
+                            
+                            @can('access.admin.panel')
+                            <flux:navmenu.item href="{{ route('admin.dashboard') }}" icon="user" class="text-zinc-800 dark:text-white cursor-pointer">Admin Area</flux:navmenu.item>
+                            @endcan
+
+                            <flux:navmenu.separator />
+
+                            <form method="POST" action="{{ route('logout') }}" class="w-full">
+                                @csrf
+                                <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="text-zinc-800 dark:text-white w-full cursor-pointer">
+                                    {{ __('Log Out') }}
+                                </flux:menu.item>
+                            </form>
+                        </flux:navmenu>
+                    </flux:dropdown>
+
+                    @else
+                    <!-- Auth Buttons -->
+                    <div class="flex items-center space-x-3">
+                        <a
+                            href="{{ route('login') }}"
+                            class="inline-flex items-center rounded-md border border-slate-700/80 px-4 py-2 text-sm text-slate-200 hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-400 transition"
+                        >
+                            Login
+                        </a>
+                    @if (Route::has('register'))
+                        <a
+                            href="{{ route('register') }}"
+                            class="inline-flex items-center rounded-md bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 px-4 py-2 text-sm font-orbitron font-medium transition hover:-translate-y-0.5 shadow-[0_0_20px_rgba(251,191,36,0.3)]"
+                        >
+                            Register
+                        </a>
+                    </div>
+                  
+                      @endif
+                    @endauth
+                    @endif
+
+
+                </div>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-amber-400 transition-colors">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
             </div>
-            <a href="profile.html" role="menuitem" class="flex justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">My Profile</a>
-            <a href="account-settings.html" role="menuitem" class="flex justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">Account Settings</a>
-            <a href="account-security.html" role="menuitem" class="flex justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">Security</a>
-            <button type="button" data-sign-out="index.html" role="menuitem" class="flex w-full items-center justify-between rounded p-2.5 text-left text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">Sign Out <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="m16 17 5-5-5-5" />
-  <path d="M21 12H9" />
-  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-</svg></button>
-          </div>
-        </div>
-      </div>
-      <button type="button" data-nav-toggle class="inline-flex h-9 w-9 items-center justify-center rounded text-slate-700 hover:bg-slate-100 min-[851px]:hidden dark:text-slate-200 dark:hover:bg-slate-800" aria-label="Open navigation" aria-expanded="false"><span data-icon-open><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M4 5h16" />
-  <path d="M4 12h16" />
-  <path d="M4 19h16" />
-</svg></span><span data-icon-close class="hidden"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M18 6 6 18" />
-  <path d="m6 6 12 12" />
-</svg></span></button>
-    </div>
-  </div>
-  <nav data-mobile-nav class="mx-auto w-[calc(100%-2.25rem)] min-[561px]:w-[calc(100%-3.5rem)] min-[1151px]:w-[min(1240px,calc(100%-6rem))] hidden max-h-[70vh] grid-cols-2 overflow-auto pt-2.5 pb-5" aria-label="Mobile navigation">
-    <a href="index.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 text-accent-content" aria-current="page">Home<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="about.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">About<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="games.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Games I Play<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="schedule.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Schedule<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="setup.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">My Gaming Setup<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="gallery.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Photo Gallery<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="blog.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Blog<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="clips.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Clips & Highlights<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="community.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Community<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="subscribers.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Subscribers<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="contact.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Contact<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a>
-    <div data-signed-out class="col-span-2 grid grid-cols-2"><a href="login.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Sign In<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="register.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Create Account<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a></div>
-    <div data-signed-in class="col-span-2 hidden"><div class="grid grid-cols-2"><a href="profile.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">My Profile<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="account-settings.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Account Settings<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><a href="account-security.html" class="flex items-center justify-between rounded p-2.5 text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800 ">Security<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></a><button type="button" data-sign-out="index.html" class="flex w-full items-center justify-between rounded p-2.5 text-left text-[13px] hover:bg-slate-100 dark:hover:bg-slate-800">Sign Out <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 " aria-hidden="true">
-  <path d="M7 7h10v10" />
-  <path d="M7 17 17 7" />
-</svg></button></div></div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-md border-t border-slate-700">
+                <div class="px-4 py-4 space-y-3">
+                    <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-amber-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205 3 1m1.5.5-1.5-.5M6.75 7.364V3h-3v18m3-13.636 10.5-3.819" />
+                        </svg>
+                        <span class="font-exo">Home</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-slate-300 hover:text-amber-400">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                        </svg>
+                        <span class="font-exo">About</span>
+                    </a>
+                     <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-slate-300 hover:text-amber-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Zm6-10.125a1.875 1.875 0 1 1-3.75 0 1.875 1.875 0 0 1 3.75 0Zm1.294 6.336a6.721 6.721 0 0 1-3.17.789 6.721 6.721 0 0 1-3.168-.789 3.376 3.376 0 0 1 6.338 0Z" />
+                        </svg>
+                        <span class="font-exo">Blog</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-slate-300 hover:text-amber-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" />
+                            </svg>
+                        <span class="font-exo">Fleet Roster</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-slate-300 hover:text-amber-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+                            </svg>
+                        <span class="font-exo">Join Us</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-slate-300 hover:text-amber-400">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+                            </svg>
+                        <span class="font-exo">Contact</span>
+                    </a>
+                    
+                    <!-- Mobile Services Section -->
+                    <div class="pt-3 border-t border-slate-700">
+                        <div class="text-sm font-semibold text-slate-400 mb-2 font-exo">Services</div>
+                        <a href="#" class="flex items-center space-x-3 transition-colors py-2 text-slate-300 hover:text-amber-400">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                            <span class="font-exo">Freight Transport</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Mobile Button Items -->
+                    <div class="pt-3 border-t border-slate-700 space-y-2">
+                        <a href="#" class="inline-flex items-center rounded-md border border-slate-700/80 px-4 py-2 w-full justify-start text-sm text-slate-200 hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-400 transition">
+                            <span class="font-exo">Dashboard</span>
+                        </a>
+                        <a href="#" class="inline-flex items-center rounded-md border border-slate-700/80 px-4 py-2 w-full justify-start text-sm text-slate-200 hover:border-amber-400/50 hover:bg-amber-400/10 hover:text-amber-400 transition">
+                            <span class="font-exo">Members Area</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+           </div>
   </nav>
 </header>
 <div data-menu-dismiss class="fixed inset-x-0 top-[82px] bottom-0 z-30 hidden"></div>
